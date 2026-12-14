@@ -1,0 +1,29 @@
+POSTA VIDA DIGITAL V3.0 — NOTAS DE ENTREGA
+Cambios implementados en esta entrega:
+- Reorganización Clinical Enterprise Dark Mode, responsive y sin dependencias visuales externas.
+- RBAC en menú y servidor para perfiles demo.
+- Capa PDO, sesión, CSRF, helpers para selectores legibles de pacientes/personal.
+- Corrección de URL de formularios offline: getAttribute('action') || window.location.pathname.
+- La cola offline solo captura desconexión real o fallo de red TypeError; respuestas HTTP de error se notifican y no se encolan.
+- Controles de sincronización y limpieza de cola.
+- Endpoint sync valida que url sea string antes de parse_url, valida CSRF, valida campos, usa transacción y recalcula prioridad.
+- Triaje con cálculo IMC/semáforo cliente y servidor, lista ordenada por prioridad.
+- Atención médica CIE-10 con transición transaccional triaje/cita.
+- Selectores de paciente, cita, triaje y personal en módulos clínicos requeridos.
+- Formularios específicos de vacunas, CRED, pediatría, obstetricia, odontología, extramural, emergencias y referencias.
+- SQL con base de datos, datos demo y triggers de auditoría append-only.
+- Reporte HIS-MINSA imprimible y hash SHA-256.
+- Respaldo basado en mysqldump local.
+
+Verificación ejecutada:
+- php -l en los 18 archivos PHP: 0 errores de sintaxis.
+- Comprobaciones de presencia de los principales fixes: correctas.
+No se ejecutó importación SQL ni prueba funcional integrada porque este entorno no dispone de un servidor MySQL/MariaDB ni XAMPP.
+
+Pendientes antes de uso asistencial:
+- QR real escaneable local: no se incluye; el SHA-256 no es un QR ni firma digital institucional.
+- La cola offline solo sincroniza paciente, cita y triaje; el resto de formularios no se almacenan offline.
+- Kardex aún requiere un flujo de movimientos de stock con registro separado de ingresos/egresos.
+- Se requiere probar importación SQL en la versión concreta de MySQL/MariaDB de XAMPP.
+- Los umbrales de triaje son los indicados en el requerimiento y no constituyen protocolo validado para 3,852 m s. n. m.
+- Los datos de ejemplo son ficticios.

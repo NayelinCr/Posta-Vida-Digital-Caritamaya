@@ -1,0 +1,1 @@
+</section><footer class="app-footer">Posta Vida Digital V3.0 · Operación local intranet · La información clínica es confidencial.</footer></main></div><div id="toastRegion" class="toast-region" aria-live="polite"></div><script>window.PVD={baseUrl:"<?=BASE_URL?>",csrf:"<?=e(csrfToken())?>"};</script><script src="<?=BASE_URL?>/assets/js/app.js" defer></script></body></html>

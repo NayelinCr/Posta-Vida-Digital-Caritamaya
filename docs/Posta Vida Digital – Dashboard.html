@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posta Vida Digital – Panel de gestión</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f2f46;--navy2:#2a3f5e;--bg:#f2f4f7;--sur:#fff;--line:#d6dce4;--tx:#1d2733;--mut:#5d6b7b;--ac:#2b6577;--ac2:#e3eef1;--ok:#3d6a4e;--warn:#946f2c;--bad:#8b2d38;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a26;--sur:#1b2536;--line:#2d3a4f;--tx:#e4e9f0;--mut:#9aa8b9;--ac:#6fb0c3;--ac2:#22394a;--ok:#7fb592;--warn:#d1a85a;--bad:#d9808a}}
+:root[data-theme="dark"]{--bg:#121a26;--sur:#1b2536;--line:#2d3a4f;--tx:#e4e9f0;--mut:#9aa8b9;--ac:#6fb0c3;--ac2:#22394a;--ok:#7fb592;--warn:#d1a85a;--bad:#d9808a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "IBM Plex Sans",system-ui,Segoe UI,Arial,sans-serif}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,serif;margin:0;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:4px;padding:7px 14px;cursor:pointer;font-weight:500}
+html[data-theme="dark"] .btn,.btn.dk{color:#0f1822}
+.btn.sec{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.btn.bad{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn.sm{padding:3px 9px;font-size:12px}
+input,select,textarea{background:var(--sur);border:1px solid var(--line);border-radius:4px;padding:7px 9px;width:100%}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+#login .l{background:var(--navy);color:#e8edf3;padding:56px;display:flex;flex-direction:column;justify-content:center}
+#login .l h1{font-size:38px;line-height:1.15;margin-bottom:14px}
+#login .l p{max-width:46ch;color:#b9c5d4}
+#login .r{display:flex;align-items:center;justify-content:center;padding:32px}
+#login form{width:min(360px,100%);display:grid;gap:14px}
+.err{color:var(--bad);min-height:18px;font-size:13px}
+#app{display:none;min-height:100vh}
+aside{position:fixed;inset:0 auto 0 0;width:248px;background:var(--navy);color:#cfd8e3;overflow:auto;padding:18px 12px;z-index:5}
+aside .brand{font-family:"IBM Plex Serif",serif;font-size:17px;color:#fff;padding:4px 8px 16px;border-bottom:1px solid #3a4d68;margin-bottom:10px}
+aside .grp{font-size:12px;color:#8fa0b6;padding:12px 8px 4px}
+aside a{display:block;padding:7px 10px;border-radius:4px;color:#cfd8e3;cursor:pointer;text-decoration:none;border-left:3px solid transparent}
+aside a:hover{background:var(--navy2)}aside a.on{background:var(--navy2);color:#fff;border-left-color:#7fb8c9}
+main{margin-left:248px;padding:0 28px 40px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:22px;flex-wrap:wrap}
+header.top h2{font-size:22px}header.top small{color:var(--mut)}
+.who{display:flex;gap:10px;align-items:center}
+.menu{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--sur);border:1px solid var(--line);border-top:3px solid var(--ac);padding:12px 14px;border-radius:3px}
+.kpi b{display:block;font-family:"IBM Plex Serif",serif;font-size:26px;font-weight:600}
+.kpi span{color:var(--mut);font-size:13px}
+.kpi.w{border-top-color:var(--warn)}.kpi.b{border-top-color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--sur);border:1px solid var(--line);border-radius:3px;padding:16px;margin-bottom:16px;min-width:0}
+.card h3{font-size:16px;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:96px 1fr 30px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar i{display:block;height:14px;background:var(--ac);border-radius:2px}
+.bar .t{background:var(--ac2);border-radius:2px}
+.donut{display:flex;gap:20px;align-items:center}
+.ring{width:130px;height:130px;border-radius:50%;flex:none;position:relative}
+.ring::after{content:"";position:absolute;inset:28px;background:var(--sur);border-radius:50%}
+.lg div{margin:4px 0}.lg s{display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px;text-decoration:none}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;background:var(--ac2);color:var(--tx);font-weight:600;padding:8px 10px;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid currentColor}
+.t-ok{color:var(--ok)}.t-w{color:var(--warn)}.t-b{color:var(--bad)}.t-n{color:var(--mut)}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px}.row>div{flex:1;min-width:200px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.cal div{background:var(--sur);min-height:78px;padding:4px 6px;font-size:12px}
+.cal .h{min-height:0;background:var(--ac2);font-weight:600;text-align:center}
+.cal .ev{display:block;background:var(--ac2);border-left:3px solid var(--ac);margin-top:3px;padding:1px 4px;border-radius:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modal{position:fixed;inset:0;background:rgba(15,24,34,.55);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.modal .p{background:#fff;color:#1d2733;width:min(720px,100%);max-height:92vh;overflow:auto;padding:30px;border-radius:3px}
+.modal h2{font-size:20px;border-bottom:2px solid #1f2f46;padding-bottom:8px;margin-bottom:12px}
+.modal table th{background:#e3eef1;color:#1d2733}.modal td{border-color:#d6dce4}
+@media (max-width:860px){#login{grid-template-columns:1fr}#login .l{padding:32px}aside{transform:translateX(-100%);transition:transform .2s}aside.open{transform:none}main{margin-left:0;padding:0 14px 30px}.menu{display:inline-block}}
+@media print{aside,header.top,.noprint{display:none!important}.modal{position:static;background:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="l">
+    <h1>Posta Vida Digital</h1>
+    <p>Sistema de gestión integral para una posta médica rural. Pacientes, citas, atención clínica, farmacia, vacunación y trabajo comunitario en un solo lugar.</p>
+  </div>
+  <div class="r">
+    <form id="lf" autocomplete="off">
+      <h2>Iniciar sesión</h2>
+      <div><label for="u">Usuario</label><input id="u" required></div>
+      <div><label for="pw">Contraseña</label><input id="pw" type="password" required></div>
+      <div class="err" id="le"></div>
+      <button class="btn" type="submit">Ingresar</button>
+      <small style="color:var(--mut)">Demostración: admin / admin123. Cada rol ve solo sus módulos.</small>
+    </form>
+  </div>
+</section>
+
+<div id="app">
+  <aside id="side"></aside>
+  <main>
+    <header class="top">
+      <div><button class="btn sec sm menu" id="mb">Menú</button> <h2 id="tt"></h2><small id="st"></small></div>
+      <div class="who"><span id="wu"></span><button class="btn sec sm" id="th">Tema</button><button class="btn bad sm" id="lo">Cerrar sesión</button></div>
+    </header>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="modal" id="md"><div class="p"><div id="mc"></div><div class="noprint" style="margin-top:16px;display:flex;gap:8px"><button class="btn" id="mp">Imprimir o guardar PDF</button><button class="btn sec" id="mx">Cerrar</button></div></div></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const USERS=[["admin","admin123","Administrador","admin"],["medico01","medico123","Médico","medico"],["enfermero01","enfermero123","Enfermero(a)","enf"],["tecnico01","tecnico123","Técnico","tec"],["farmacia01","farmacia123","Farmacia","farm"],["obstetra01","obstetra123","Obstetra","obs"],["odontologo01","odontologo123","Odontólogo","odo"],["pediatra01","pediatra123","Pediatra","ped"]];
+const PRM={admin:"*",medico:"panel pacientes citas calendario triaje consultas emergencias reportes",enf:"panel pacientes citas calendario triaje vacunacion emergencias cred extramural",tec:"panel pacientes citas calendario triaje",farm:"panel medicamentos reportes",obs:"panel pacientes citas calendario obstetricia cred",odo:"panel pacientes citas calendario odontologia",ped:"panel pacientes citas calendario pediatria cred vacunacion"};
+const NIV=["Leve","Moderado","Grave"],EST=["Pendiente","Atendida","Cancelada"];
+const P=(id,dni,n,a,f,s,t,d,c,sf)=>({id,dni,nombres:n,apellidos:a,fecha_nacimiento:f,sexo:s,telefono:t,direccion:d,comunidad:c,sisfoh:sf});
+const DB={
+pacientes:[P(1,"60465854","Jimena","Mamani Ramos","2007-03-07","Femenino","945148885","Av. Las Palmeras","Puno","Pobre"),P(2,"70567890","Pedro","Apaza Choque","2010-11-08","Masculino","987505050","Comunidad Tantamaco","Tantamaco","Extrema pobreza"),P(3,"41230987","Rosa","Quispe Flores","1992-05-14","Femenino","951234567","Jr. Lima 120","Chucuito","No pobre"),P(4,"02345671","Luis","Condori Mamani","1958-09-21","Masculino","962345678","Barrio Central","Acora","Pobre"),P(5,"75120934","Ana","Cutipa Ramos","2024-02-10","Femenino","973456789","Comunidad Ichu","Ichu","Extrema pobreza"),P(6,"44567123","Mario","Huanca Pari","1985-12-02","Masculino","984567890","Av. Titicaca 45","Puno","No pobre")],
+citas:[],consultas:[
+{id:1,paciente:3,personal:"Dr. Salas",diagnostico:"Gastritis aguda",tratamiento:"Omeprazol 20 mg",fecha:"2026-11-02"},{id:2,paciente:4,personal:"Dr. Salas",diagnostico:"Hipertensión arterial",tratamiento:"Losartán 50 mg",fecha:"2026-11-03"},{id:3,paciente:6,personal:"Dra. Rojas",diagnostico:"Lumbalgia",tratamiento:"Ibuprofeno 400 mg",fecha:"2026-11-04"},{id:4,paciente:1,personal:"Dra. Rojas",diagnostico:"Faringitis",tratamiento:"Amoxicilina 500 mg",fecha:"2026-11-05"},{id:5,paciente:2,personal:"Dr. Salas",diagnostico:"Parasitosis",tratamiento:"Albendazol 400 mg",fecha:"2026-11-05"}],
+triaje:[{id:1,paciente:3,peso:62,talla:158,temperatura:36.8,presion:"110/70",fecha:"2026-11-02"},{id:2,paciente:4,peso:74,talla:165,temperatura:36.5,presion:"150/95",fecha:"2026-11-03"},{id:3,paciente:6,peso:80,talla:172,temperatura:36.7,presion:"125/80",fecha:"2026-11-04"}],
+medicamentos:[{id:1,nombre:"Paracetamol 500 mg",stock:240,vence:"2027-08-15"},{id:2,nombre:"Amoxicilina 500 mg",stock:18,vence:"2027-01-20"},{id:3,nombre:"Ibuprofeno 400 mg",stock:120,vence:"2027-05-30"},{id:4,nombre:"Omeprazol 20 mg",stock:9,vence:"2026-12-10"},{id:5,nombre:"Losartán 50 mg",stock:75,vence:"2027-09-01"}],
+vacunacion:[{id:1,paciente:5,vacuna:"BCG",dosis:"Única",fecha:"2024-02-11"},{id:2,paciente:5,vacuna:"Pentavalente",dosis:"1.ª dosis",fecha:"2024-04-12"},{id:3,paciente:2,vacuna:"Influenza",dosis:"Anual",fecha:"2026-05-20"}],
+emergencias:[{id:1,paciente:2,nivel:"Leve",descripcion:"Herida superficial",fecha:"2026-10-28"},{id:2,paciente:4,nivel:"Moderado",descripcion:"Crisis hipertensiva",fecha:"2026-10-30"},{id:3,paciente:6,nivel:"Grave",descripcion:"Trauma por caída",fecha:"2026-11-01"},{id:4,paciente:3,nivel:"Moderado",descripcion:"Cólico intenso",fecha:"2026-11-03"},{id:5,paciente:1,nivel:"Grave",descripcion:"Crisis asmática",fecha:"2026-11-05"}],
+odontologia:[{id:1,paciente:6,motivo:"Caries",tratamiento:"Obturación",fecha:"2026-11-02"},{id:2,paciente:3,motivo:"Profilaxis",tratamiento:"Limpieza dental",fecha:"2026-11-04"}],
+pediatria:[{id:1,paciente:2,motivo:"Control de crecimiento",diagnostico:"Estado nutricional normal",fecha:"2026-11-03"}],
+cred:[{id:1,paciente:5,peso:9.4,talla:73,edad_meses:21,desarrollo:"Adecuado",proxima:"2026-12-05"}],
+obstetricia:[{id:1,paciente:3,semanas:28,presion:"110/70",fcf:"142 lpm",diagnostico:"Embarazo normal",fecha:"2026-11-04"}],
+extramural:[{id:1,personal:"Enf. Mendoza",actividad:"Visita domiciliaria",comunidad:"Tantamaco",fecha:"2026-10-29"},{id:2,personal:"Obst. Vargas",actividad:"Campaña de vacunación",comunidad:"Ichu",fecha:"2026-11-01"},{id:3,personal:"Enf. Mendoza",actividad:"Charla preventiva",comunidad:"Acora",fecha:"2026-11-04"}]};
+const pds=[1,2,3,4,5,6,1,2,3,4,5,6,1,2,3,4,5],hrs=["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30"];
+pds.forEach((p,i)=>DB.citas.push({id:i+1,paciente:p,fecha:"2026-11-"+String(2+i*1.5|0).padStart(2,"0"),hora:hrs[i%8],motivo:["Control general","Consulta","Seguimiento","Vacunación"][i%4],estado:i<8?"Atendida":i<10?"Cancelada":"Pendiente"}));
+let nid={};
+const pat=id=>{const p=DB.pacientes.find(x=>x.id==id);return p?p.nombres+" "+p.apellidos:"—"};
+const PS={t:"paciente"};
+const M={
+panel:{n:"Panel principal",g:"Gestión general"},
+pacientes:{n:"Pacientes",g:"Gestión general",s:"Registro y administración de pacientes",f:[["dni","DNI","t"],["nombres","Nombres","t"],["apellidos","Apellidos","t"],["fecha_nacimiento","Nacimiento","d"],["sexo","Sexo",["Masculino","Femenino"]],["telefono","Teléfono","t"],["direccion","Dirección","t"],["comunidad","Comunidad","t"],["sisfoh","SISFOH",["Extrema pobreza","Pobre","No pobre"]]],cols:["dni","nombres","apellidos","sexo","fecha_nacimiento","telefono","comunidad"],docs:1},
+citas:{n:"Citas médicas",g:"Gestión general",s:"Programación y control de citas",f:[["paciente","Paciente","p"],["fecha","Fecha","d"],["hora","Hora","h"],["motivo","Motivo","t"],["estado","Estado",EST]]},
+calendario:{n:"Calendario de citas",g:"Gestión general"},
+consultas:{n:"Consultas médicas",g:"Atención médica",s:"Diagnóstico, tratamiento y recetas",f:[["paciente","Paciente","p"],["personal","Profesional","t"],["diagnostico","Diagnóstico","t"],["tratamiento","Tratamiento","t"],["fecha","Fecha","d"]]},
+triaje:{n:"Triaje",g:"Atención médica",s:"Signos vitales",f:[["paciente","Paciente","p"],["peso","Peso (kg)","n"],["talla","Talla (cm)","n"],["temperatura","Temp. (°C)","n"],["presion","Presión arterial","t"],["fecha","Fecha","d"]]},
+emergencias:{n:"Emergencias",g:"Atención médica",s:"Atención por nivel de gravedad",f:[["paciente","Paciente","p"],["nivel","Nivel",NIV],["descripcion","Descripción","t"],["fecha","Fecha","d"]]},
+odontologia:{n:"Odontología",g:"Atención médica",s:"Control odontológico",f:[["paciente","Paciente","p"],["motivo","Motivo","t"],["tratamiento","Tratamiento","t"],["fecha","Fecha","d"]]},
+pediatria:{n:"Pediatría",g:"Enfermería y obstetricia",s:"Control pediátrico",f:[["paciente","Paciente","p"],["motivo","Motivo","t"],["diagnostico","Diagnóstico","t"],["fecha","Fecha","d"]]},
+cred:{n:"Control CRED",g:"Enfermería y obstetricia",s:"Crecimiento y desarrollo",f:[["paciente","Paciente","p"],["peso","Peso (kg)","n"],["talla","Talla (cm)","n"],["edad_meses","Edad (meses)","n"],["desarrollo","Desarrollo","t"],["proxima","Próximo control","d"]]},
+obstetricia:{n:"Obstetricia",g:"Enfermería y obstetricia",s:"Gestantes y puerperio",f:[["paciente","Paciente","p"],["semanas","Semanas","n"],["presion","Presión arterial","t"],["fcf","Frec. fetal","t"],["diagnostico","Diagnóstico","t"],["fecha","Fecha","d"]]},
+vacunacion:{n:"Vacunación",g:"Enfermería y obstetricia",s:"Registro de vacunas y carnet",f:[["paciente","Paciente","p"],["vacuna","Vacuna","t"],["dosis","Dosis","t"],["fecha","Fecha","d"]],carnet:1},
+extramural:{n:"Trabajo extramural",g:"Servicios comunitarios",s:"Visitas y actividades en comunidad",f:[["personal","Responsable","t"],["actividad","Actividad","t"],["comunidad","Comunidad","t"],["fecha","Fecha","d"]]},
+medicamentos:{n:"Medicamentos",g:"Servicios comunitarios",s:"Farmacia y control de stock",f:[["nombre","Medicamento","t"],["stock","Stock","n"],["vence","Vencimiento","d"]]},
+reportes:{n:"Reportes",g:"Administración"}};
+let U=null,cur="panel",edit=null,q="",cm=10;
+const bars=(arr,max)=>{const m=max||Math.max(1,...arr.map(a=>a[1]));return arr.map(a=>`<div class="bar"><span>${esc(a[0])}</span><div class="t"><i style="width:${a[1]/m*100}%;${a[2]?"background:"+a[2]:""}"></i></div><b>${a[1]}</b></div>`).join("")};
+const cnt=(t,f)=>{const o={};DB[t].forEach(r=>o[r[f]]=(o[r[f]]||0)+1);return o};
+const tag=v=>{const c={Leve:"ok",Moderado:"w",Grave:"b",Atendida:"ok",Pendiente:"w",Cancelada:"b"}[v];return c?`<span class="tag t-${c}">${esc(v)}</span>`:esc(v)};
+const age=d=>{const a=(new Date("2026-11-06")-new Date(d))/31557600000;return a<2?Math.round(a*12)+" meses":Math.floor(a)+" años"};
+function allowed(k){const p=PRM[U.r];return p==="*"||p.split(" ").includes(k)}
+function nav(){let h='<div class="brand">Posta Vida Digital</div>',g="";Object.keys(M).filter(allowed).forEach(k=>{if(M[k].g!==g){g=M[k].g;h+=`<div class="grp">${g}</div>`}h+=`<a data-k="${k}" class="${k==cur?"on":""}">${M[k].n}</a>`});$("#side").innerHTML=h;$("#side").querySelectorAll("a").forEach(a=>a.onclick=()=>{go(a.dataset.k);$("#side").classList.remove("open")})}
+function go(k){cur=k;edit=null;q="";nav();$("#tt").textContent=M[k].n;$("#st").textContent=M[k].s||(k=="panel"?"Sistema operativo – resumen general":"");$("#view").innerHTML="";({panel,calendario,reportes}[k]||module)(k)}
+function kp(items){return`<div class="kpis">${items.map(i=>`<div class="kpi ${i[2]||""}"><b>${i[1]}</b><span>${i[0]}</span></div>`).join("")}</div>`}
+function panel(){
+const sx=cnt("pacientes","sexo"),m=sx.Masculino||0,f=sx.Femenino||0,pc=Math.round(m/(m+f||1)*100),em=cnt("emergencias","nivel"),ce=cnt("citas","estado"),low=DB.medicamentos.filter(x=>x.stock<30);
+$("#view").innerHTML=kp([["Pacientes",DB.pacientes.length],["Citas",DB.citas.length],["Consultas",DB.consultas.length],["Emergencias",DB.emergencias.length,"b"],["Odontología",DB.odontologia.length],["Control CRED",DB.cred.length],["Gestantes",DB.obstetricia.length],["Extramural",DB.extramural.length],["Stock bajo",low.length,"w"]])+`<div class="grid">
+<div class="card"><h3>Pacientes por sexo</h3><div class="donut"><div class="ring" style="background:conic-gradient(#2b6577 0 ${pc}%,#9aa9ba ${pc}% 100%)"></div><div class="lg"><div><s style="background:#2b6577"></s>Masculino: ${m}</div><div><s style="background:#9aa9ba"></s>Femenino: ${f}</div></div></div></div>
+<div class="card"><h3>Emergencias por nivel</h3>${bars(NIV.map((n,i)=>[n,em[n]||0,["#3d6a4e","#946f2c","#8b2d38"][i]]),Math.max(2,...Object.values(em)))}</div>
+<div class="card"><h3>Citas por estado</h3>${bars(EST.map((n,i)=>[n,ce[n]||0,["#946f2c","#3d6a4e","#8b2d38"][i]]),Math.max(...Object.values(ce)))}</div>
+<div class="card"><h3>Medicamentos con stock bajo</h3>${low.length?`<table><tr><th>Medicamento</th><th>Stock</th></tr>${low.map(x=>`<tr><td>${esc(x.nombre)}</td><td><span class="tag t-b">${x.stock}</span></td></tr>`).join("")}</table>`:"Sin alertas de stock."}</div>
+<div class="card"><h3>Próximas citas pendientes</h3><table><tr><th>Fecha</th><th>Hora</th><th>Paciente</th></tr>${DB.citas.filter(c=>c.estado=="Pendiente").slice(0,6).map(c=>`<tr><td>${c.fecha}</td><td>${c.hora}</td><td>${esc(pat(c.paciente))}</td></tr>`).join("")}</table></div>
+<div class="card"><h3>Atenciones por servicio</h3>${bars([["Consultas",DB.consultas.length],["Triaje",DB.triaje.length],["Vacunas",DB.vacunacion.length],["Odontología",DB.odontologia.length],["Pediatría",DB.pediatria.length],["Obstetricia",DB.obstetricia.length]])}</div></div>`}
+function module(k){
+const d=M[k],rows=DB[k],cols=d.cols||d.f.map(x=>x[0]);
+const fld=x=>{const[kk,l,t]=x,v=edit?edit[kk]:"";let i;
+if(t=="p")i=`<select id="f_${kk}">${DB.pacientes.map(p=>`<option value="${p.id}" ${v==p.id?"selected":""}>${esc(p.nombres+" "+p.apellidos)}</option>`).join("")}</select>`;
+else if(Array.isArray(t))i=`<select id="f_${kk}">${t.map(o=>`<option ${v==o?"selected":""}>${o}</option>`).join("")}</select>`;
+else i=`<input id="f_${kk}" type="${{d:"date",h:"time",n:"number"}[t]||"text"}" ${t=="n"?'step="any"':""} value="${esc(v)}" ${kk=="dni"?'maxlength="8" pattern="[0-9]{8}" title="8 dígitos"':""}>`;
+return`<div><label for="f_${kk}">${l}</label>${i}</div>`};
+const list=rows.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q.toLowerCase())||(r.paciente&&pat(r.paciente).toLowerCase().includes(q.toLowerCase())));
+$("#view").innerHTML=`<div class="card noprint"><h3>${edit?"Editar registro":"Registrar"}</h3><form id="mf" class="form">${d.f.map(fld).join("")}<div style="display:flex;gap:8px"><button class="btn" type="submit">${edit?"Guardar cambios":"Registrar"}</button>${edit?'<button class="btn sec" type="button" id="cn">Cancelar</button>':""}</div></form><div class="err" id="me"></div></div>
+<div class="card"><div class="row"><div><label for="qq">Buscar</label><input id="qq" value="${esc(q)}" placeholder="Nombre, DNI u otro dato"></div></div><div class="tw"><table><tr>${cols.map(c=>`<th>${(d.f.find(x=>x[0]==c)||[0,c.replace("_"," ")])[1]}</th>`).join("")}<th>Acciones</th></tr>${list.length?list.map(r=>`<tr>${cols.map(c=>{const t=(d.f.find(x=>x[0]==c)||[])[2];let v=t=="p"?pat(r[c]):r[c];if(k=="medicamentos"&&c=="stock")return`<td><span class="tag ${r.stock<30?"t-b":"t-ok"}">${v}</span></td>`;return`<td>${t=="p"?esc(v):tag(v)}</td>`}).join("")}<td style="white-space:nowrap">${d.docs?`<button class="btn sm" data-a="hc" data-i="${r.id}">Historial PDF</button> `:""}${d.carnet?`<button class="btn sm" data-a="cv" data-i="${r.paciente}">Carnet PDF</button> `:""}<button class="btn sm sec" data-a="e" data-i="${r.id}">Editar</button> <button class="btn sm bad" data-a="d" data-i="${r.id}">Eliminar</button></td></tr>`).join(""):`<tr><td colspan="${cols.length+1}">Sin registros. Use el formulario para agregar el primero.</td></tr>`}</table></div></div>`;
+$("#qq").oninput=e=>{q=e.target.value;const p=e.target.selectionStart;module(k);const n=$("#qq");n.focus();n.setSelectionRange(p,p)};
+if($("#cn"))$("#cn").onclick=()=>{edit=null;module(k)};
+$("#mf").onsubmit=e=>{e.preventDefault();const o={};d.f.forEach(x=>{let v=$("#f_"+x[0]).value;if(x[2]=="n")v=parseFloat(v);if(x[2]=="p")v=+v;o[x[0]]=v});
+if(k=="pacientes"&&DB.pacientes.some(p=>p.dni==o.dni&&(!edit||p.id!=edit.id))){$("#me").textContent="Ya existe un paciente con ese DNI.";return}
+if(edit)Object.assign(edit,o);else{nid[k]=nid[k]||Math.max(0,...rows.map(r=>r.id));o.id=++nid[k];rows.push(o)}edit=null;module(k)};
+$("#view").querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a,i=+b.dataset.i;
+if(a=="d"){if(confirm("¿Eliminar este registro?")){DB[k]=DB[k].filter(r=>r.id!=i);if(k=="pacientes")["citas","consultas","triaje","vacunacion","emergencias","odontologia","pediatria","cred","obstetricia"].forEach(t=>DB[t]=DB[t].filter(r=>r.paciente!=i));module(k)}}
+else if(a=="e"){edit=rows.find(r=>r.id==i);module(k);scrollTo(0,0)}
+else if(a=="hc")hist(i);else carnet(i)})}
+function sec(t,tb,cols,f){const r=DB[tb].filter(f);return r.length?`<h3 style="margin:14px 0 6px">${t}</h3><table><tr>${cols.map(c=>`<th>${c[1]}</th>`).join("")}</tr>${r.map(x=>`<tr>${cols.map(c=>`<td>${esc(x[c[0]])}</td>`).join("")}</tr>`).join("")}</table>`:""}
+function show(h){$("#mc").innerHTML=h;$("#md").style.display="flex"}
+function hist(id){const p=DB.pacientes.find(x=>x.id==id),f=x=>x.paciente==id;
+show(`<h2>Historial clínico</h2><p><b>${esc(p.nombres+" "+p.apellidos)}</b> · DNI ${p.dni} · ${p.sexo} · ${age(p.fecha_nacimiento)}<br>${esc(p.direccion)}, ${esc(p.comunidad)} · SISFOH: ${esc(p.sisfoh)}</p>`+
+sec("Triaje","triaje",[["fecha","Fecha"],["peso","Peso"],["talla","Talla"],["temperatura","Temp."],["presion","Presión"]],f)+
+sec("Consultas médicas","consultas",[["fecha","Fecha"],["diagnostico","Diagnóstico"],["tratamiento","Tratamiento"]],f)+
+sec("Vacunación","vacunacion",[["fecha","Fecha"],["vacuna","Vacuna"],["dosis","Dosis"]],f)+
+sec("Emergencias","emergencias",[["fecha","Fecha"],["nivel","Nivel"],["descripcion","Descripción"]],f)+
+sec("Odontología","odontologia",[["fecha","Fecha"],["motivo","Motivo"],["tratamiento","Tratamiento"]],f)+
+sec("Obstetricia","obstetricia",[["fecha","Fecha"],["semanas","Semanas"],["diagnostico","Diagnóstico"]],f)+
+`<p style="color:#5d6b7b;margin-top:18px;font-size:12px">Emitido el 6 de noviembre de 2026 · Posta Vida Digital</p>`)}
+function carnet(id){const p=DB.pacientes.find(x=>x.id==id);show(`<h2>Carnet de vacunación</h2><p><b>${esc(pat(id))}</b>${p?" · DNI "+p.dni:""}</p>`+(sec("Vacunas aplicadas","vacunacion",[["vacuna","Vacuna"],["dosis","Dosis"],["fecha","Fecha"]],x=>x.paciente==id)||"<p>Este paciente no tiene vacunas registradas.</p>"))}
+function calendario(){const y=2026,fd=new Date(y,cm,1).getDay(),nd=new Date(y,cm+1,0).getDate(),off=(fd+6)%7,mn=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+let h=`<div class="card"><div class="row" style="align-items:center"><div style="flex:none;min-width:0"><button class="btn sec sm" id="pv">Anterior</button> <button class="btn sec sm" id="nx">Siguiente</button></div><h3 style="margin:0;text-transform:capitalize">${mn[cm]} ${y}</h3></div><div class="tw"><div class="cal" style="min-width:640px">`+["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"].map(d=>`<div class="h">${d}</div>`).join("")+"<div></div>".repeat(off);
+for(let d=1;d<=nd;d++){const ds=`${y}-${String(cm+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;h+=`<div><b>${d}</b>${DB.citas.filter(c=>c.fecha==ds).map(c=>`<span class="ev" title="${esc(pat(c.paciente))}">${c.hora} ${esc(pat(c.paciente))}</span>`).join("")}</div>`}
+$("#view").innerHTML=h+"</div></div></div>";$("#pv").onclick=()=>{cm=(cm+11)%12;calendario()};$("#nx").onclick=()=>{cm=(cm+1)%12;calendario()}}
+function reportes(){const tot=DB.citas.length,at=DB.citas.filter(c=>c.estado=="Atendida").length,cs=cnt("consultas","diagnostico");
+$("#view").innerHTML=kp([["Citas atendidas",at+" de "+tot],["Tasa de atención",Math.round(at/tot*100)+"%"],["Emergencias graves",DB.emergencias.filter(e=>e.nivel=="Grave").length,"b"],["Vacunas aplicadas",DB.vacunacion.length]])+`<div class="grid"><div class="card"><h3>Diagnósticos más frecuentes</h3>${bars(Object.entries(cs).sort((a,b)=>b[1]-a[1]).slice(0,6))}</div><div class="card"><h3>Pacientes por comunidad</h3>${bars(Object.entries(cnt("pacientes","comunidad")))}</div><div class="card"><h3>Pacientes según SISFOH</h3>${bars(Object.entries(cnt("pacientes","sisfoh")))}</div><div class="card"><h3>Stock de medicamentos</h3>${bars(DB.medicamentos.map(m=>[m.nombre.split(" ")[0],m.stock,m.stock<30?"#8b2d38":""]))}</div></div><button class="btn noprint" onclick="try{print()}catch(e){}">Imprimir reporte</button>`}
+$("#lf").onsubmit=e=>{e.preventDefault();const u=USERS.find(x=>x[0]==$("#u").value.trim()&&x[1]==$("#pw").value);if(!u){$("#le").textContent="Usuario o contraseña incorrectos. Revise los datos e intente de nuevo.";return}
+U={u:u[0],n:u[2],r:u[3]};$("#login").style.display="none";$("#app").style.display="block";$("#wu").innerHTML=`<b>${esc(U.u)}</b> · ${esc(U.n)}`;go("panel")};
+$("#lo").onclick=()=>{U=null;$("#app").style.display="none";$("#login").style.display="grid";$("#pw").value=""};
+$("#mx").onclick=()=>$("#md").style.display="none";
+$("#mp").onclick=()=>{try{print()}catch(e){}};
+$("#mb").onclick=()=>$("#side").classList.toggle("open");
+$("#th").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?php
+require_once __DIR__.'/../../config/conexion.php';requireRole(['ADMIN','ESTADISTICA']);$titulo='Auditoría forense';$subtitulo='Eventos de seguridad y trazabilidad';
+if(isset($_GET['exportar'])){$rows=$pdo->query('SELECT * FROM auditoria_iso27001 ORDER BY auditoria_id DESC')->fetchAll();header('Content-Type:text/csv; charset=utf-8');header('Content-Disposition:attachment; filename=auditoria_caritamaya.csv');$o=fopen('php://output','w');fputcsv($o,array_keys($rows[0]??['sin_datos'=>'Sin datos']));foreach($rows as $r)fputcsv($o,$r);exit;}
+$rows=$pdo->query('SELECT * FROM auditoria_iso27001 ORDER BY auditoria_id DESC LIMIT 500')->fetchAll();include __DIR__.'/../../includes/header.php';?>
+<div class="form"><a class="btn" href="../../api/backup_sql.php">Descargar respaldo SQL</a> <a class="btn" href="?exportar=1">Exportar bitácora CSV</a></div>
+<div class="table-wrap"><table><tr><th>ID</th><th>Fecha</th><th>Usuario</th><th>Tabla</th><th>Acción</th><th>Registro</th><th>Descripción</th><th>IP</th></tr><?php foreach($rows as $r):?><tr><?php foreach(['auditoria_id','fecha_evento','usuario','tabla_afectada','accion','registro_id','descripcion','ip'] as $f):?><td><?=e($r[$f])?></td><?php endforeach?></tr><?php endforeach?></table></div><?php include __DIR__.'/../../includes/footer.php';?>
